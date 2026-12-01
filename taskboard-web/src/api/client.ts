@@ -16,6 +16,16 @@ export class ApiError extends Error {
     }
 }
 
+type UnauthorizedListener = () => void;
+const unauthorizedListeners = new Set<UnauthorizedListener>();
+
+export function onUnauthorized(listener: UnauthorizedListener): () => void {
+    unauthorizedListeners.add(listener);
+    return () => {
+        unauthorizedListeners.delete(listener);
+    }
+}
+
 type ApiOptions = {
     method?: 'GET' | "POST" | 'PUT' | 'DELETE';
     body?: unknown;
@@ -31,6 +41,9 @@ export async function apiFetch<T>(path: string, options: ApiOptions = {}): Promi
     });
 
     if (!response.ok) {
+        if (response.status === 401) {
+            unauthorizedListeners.forEach(listener => listener());
+        }
         throw new ApiError(response.status, await readProblem(response));
     }
 

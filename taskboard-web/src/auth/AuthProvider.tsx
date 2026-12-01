@@ -2,6 +2,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { getCurrentUser, logout } from '../api/auth';
 import { AuthContext, type AuthContextValue, type Session } from './session';
+import { onUnauthorized } from '../api/client';
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session>({ kind: 'checking' });
@@ -25,6 +26,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       ignore = true;
     };
   }, []);
+
+  useEffect(() => onUnauthorized(() => setSession({ kind: 'anonymous' })), []);
 
   const value: AuthContextValue = {
     session,
