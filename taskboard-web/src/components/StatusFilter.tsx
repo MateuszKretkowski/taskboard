@@ -1,4 +1,3 @@
-import type { TaskStatus } from "../api/types";
 import { parseStatusFilter, type StatusFilterValue } from "../domain/statusFilter";
 
 type StatusFilterProps = {
