@@ -1,4 +1,4 @@
-import type { TaskStatus } from "../api/types";
+import type { TaskResponse, TaskStatus } from "../api/types";
 
 export type TaskAction = "Start" | "Complete" | "Reopen"
 
@@ -18,3 +18,14 @@ export const actionLabels: Record<TaskAction, string> = {
     "Complete": "Ukoncz",
     "Reopen": "Otworz"
 };
+
+export function predictTaskAfter(task: TaskResponse, action: TaskAction): TaskResponse {
+  switch (action) {
+    case 'Start':
+      return { ...task, status: 'InProgress' };
+    case 'Complete':
+      return { ...task, status: 'Done' };
+    case 'Reopen':
+      return { ...task, status: 'Todo', completedAt: null };
+  }
+}
