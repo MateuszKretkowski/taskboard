@@ -40,7 +40,7 @@ public class TaskService
         var task = project.CreateTask(title, _clock.UtcNow);
         await _repository.AddTaskAsync(task);
         await _repository.SaveChangesAsync();
-        _logger.LogInformation("Utworzono zadanie {taskId} w projekcie {projectId}", task.Id, projectId);
+        _logger.LogInformation("Created task {taskId} in project {projectId}", task.Id, projectId);
         return task;
     }
 
@@ -65,7 +65,7 @@ public class TaskService
         }
         await _repository.RemoveAsync(task);
         await _repository.SaveChangesAsync();
-        _logger.LogInformation("Usunieto zadanie: {TaskId}", task.Id);
+        _logger.LogInformation("Deleted task {TaskId}", task.Id);
         return true;
     }
 

@@ -30,21 +30,21 @@ public class AuthService
         User? user = await GetByIdAsync(id);
         if (user is null)
         {
-            throw new DomainConflictException("User nie jest zalogowany.");
+            throw new DomainConflictException("User is not logged in.");
         }
 
         if (!_hasher.Verify(user.PasswordHash, password))
         {
-            throw new DomainValidationException("Hasla sie nie zgadzaja");
+            throw new DomainValidationException("Passwords do not match.");
         }
         if (newPassword.Length < MinPasswordLength || newPassword.Length > MaxPasswordLength)
         {
             throw new DomainValidationException(
-                $"Hasło musi mieć od {MinPasswordLength} do {MaxPasswordLength} znaków.");
+                $"Password must be {MinPasswordLength} to {MaxPasswordLength} characters long.");
         }
         user.ChangePasswordHash(_hasher.Hash(newPassword));
         await _users.SaveChangesAsync();
-        _logger.LogInformation("Zmieniono haslo uzytkownika {userId}", user.Id);
+        _logger.LogInformation("Changed password of user {userId}", user.Id);
     }
 
     public async Task<User> RegisterAsync(string email, string password)
@@ -53,19 +53,19 @@ public class AuthService
         
         if (password.Length > MaxPasswordLength || password.Length < MinPasswordLength)
         {
-            throw new DomainValidationException($"Haslo musi miec od {MinPasswordLength} do {MaxPasswordLength} znakow.");
+            throw new DomainValidationException($"Password must be {MinPasswordLength} to {MaxPasswordLength} characters long.");
         }
 
         if (await _users.GetByEmailAsync(address) is not null)
         {
-            throw new DomainConflictException("Konto z tym adresem email istnieje.");
+            throw new DomainConflictException("An account with this email already exists.");
         }
 
         string passwordHashed = _hasher.Hash(password);
         User user = new User(address, passwordHashed, _clock.UtcNow);
         await _users.AddAsync(user);
         await _users.SaveChangesAsync();
-        _logger.LogInformation("Zarejestrowano uzytkownika {UserId}", user.Id);
+        _logger.LogInformation("Registered user {UserId}", user.Id);
         return user;
     }
 

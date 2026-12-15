@@ -7,7 +7,7 @@ public static class ClamsPrincipalExtensions
     public static Guid GetUserId(this ClaimsPrincipal user)
     {
         string value = user.FindFirstValue(ClaimTypes.NameIdentifier)
-        ?? throw new InvalidOperationException("Brak identyfikatora uzytkownika.");
+        ?? throw new InvalidOperationException("Missing user identifier.");
         return Guid.Parse(value);
     }
 }

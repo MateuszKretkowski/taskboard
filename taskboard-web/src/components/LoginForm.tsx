@@ -35,13 +35,13 @@ export function LoginForm({ onLoggedIn }: LoginFormProps) {
 
   return (
 <form onSubmit={handleSubmit}>
-      <h2>{currMode === 'login' ? 'Logowanie' : 'Nowe konto'}</h2>
+      <h2>{currMode === 'login' ? 'Log in' : 'Create account'}</h2>
       <label>
         E-mail
         <input type="email" value={email} onChange={event => setEmail(event.target.value)} autoComplete="email" required />
       </label>
       <label>
-        Hasło
+        Password
         <input
           type="password"
           value={password}
@@ -52,12 +52,12 @@ export function LoginForm({ onLoggedIn }: LoginFormProps) {
         />
       </label>
       <ErrorMessage message={error} />
-      <div className="flex flex-wrap items-center gap-1.5">
-        <button type="submit" className="border-blue-700 bg-blue-700 text-white" disabled={isSubmitting}>
-          {currMode === 'login' ? 'Zaloguj' : 'Załóż konto'}
+      <div className="flex flex-wrap items-center gap-3">
+        <button type="submit" className="border-neutral-800 bg-neutral-800 text-white enabled:hover:border-neutral-700 enabled:hover:bg-neutral-700" disabled={isSubmitting}>
+          {currMode === 'login' ? 'Log in' : 'Sign up'}
         </button>
         <button type="button" onClick={() => setCurrMode(currMode === 'login' ? 'register' : 'login')}>
-          {currMode === 'login' ? 'Nie mam konta' : 'Mam już konto'}
+          {currMode === 'login' ? "I don't have an account" : 'I already have an account'}
         </button>
       </div>
     </form>

@@ -34,18 +34,18 @@ public record Email
         normalized = "";
         if (string.IsNullOrWhiteSpace(value))
         {
-            return "Email nie moze byc pusty.";
+            return "Email cannot be empty.";
         }
         normalized = value.Trim().ToLowerInvariant();
         if (normalized.Length > MaxValueLength)
         {
-            return $"Email nie moze byc dluzszy niz: {MaxValueLength}.";
+            return $"Email cannot be longer than {MaxValueLength} characters.";
         }
         int indexOfAt = normalized.IndexOf("@");
         bool isProper = indexOfAt >= 0 && indexOfAt == normalized.LastIndexOf("@");
         if (!isProper || indexOfAt == 0 || indexOfAt == normalized.Length - 1)
         {
-            return "Email musi miec @";
+            return "Email must contain @.";
         }
         return null;
     }

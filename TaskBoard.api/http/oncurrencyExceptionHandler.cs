@@ -23,7 +23,7 @@ public class ConcurrencyExceptionHandler : IExceptionHandler
             return false;
         }
 
-        _logger.LogWarning("Konflikt wspolbieznosci przy {method} {path}", httpContext.Request.Method, httpContext.Request.Path);
+        _logger.LogWarning("Concurrency conflict on {method} {path}", httpContext.Request.Method, httpContext.Request.Path);
 
         httpContext.Response.StatusCode = StatusCodes.Status409Conflict;
         return await _problemDetails.TryWriteAsync(new ProblemDetailsContext
@@ -33,7 +33,7 @@ public class ConcurrencyExceptionHandler : IExceptionHandler
             ProblemDetails = new ProblemDetails
             {
                 Status = StatusCodes.Status409Conflict,
-                Title = "Konflikt wspolbieznej zmiany.",
+                Title = "Concurrent modification conflict.",
                 Detail = conflict.Message
             }
         });

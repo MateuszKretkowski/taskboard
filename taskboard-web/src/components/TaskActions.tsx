@@ -11,7 +11,7 @@ type TaskActionsProps = {
 
 export function TaskActions({ status, disabled, onAction }: TaskActionsProps  ) {
     return(
-        <div>
+        <div className="flex flex-wrap gap-2">
             {allowedActions(status).map(a => (
                 <button key={a} type="button" disabled={disabled} onClick={() => (onAction(a))}>{actionLabels[a]}</button>
             ))}

@@ -19,7 +19,7 @@ public class MaintenanceMiddleware
             {
                 context.Response.StatusCode = StatusCodes.Status503ServiceUnavailable;
                 context.Response.Headers.RetryAfter = "120";
-                await context.Response.WriteAsync("Trwa przerwa techniczna");
+                await context.Response.WriteAsync("Down for maintenance");
             }
             
             await _next(context);

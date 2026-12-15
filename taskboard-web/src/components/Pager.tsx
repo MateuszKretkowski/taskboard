@@ -12,15 +12,15 @@ export function Pager({ page, totalPages, onChange }: PagerProps) {
     }
  
     return (
-    <div className="flex flex-wrap items-center gap-1.5">
+    <div className="flex flex-wrap items-center justify-center gap-3">
       <button type="button" disabled={page <= 1} onClick={() => onChange(page - 1)}>
-        Poprzednia
+        Previous
       </button>
-      <span className="text-gray-500">
-        Strona {page} z {totalPages}
+      <span className="text-neutral-500">
+        Page {page} of {totalPages}
       </span>
       <button type="button" disabled={page >= totalPages} onClick={() => onChange(page + 1)}>
-        Następna
+        Next
       </button>
     </div>
     );

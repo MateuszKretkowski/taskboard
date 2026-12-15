@@ -14,9 +14,9 @@ export function allowedActions(action: TaskStatus): TaskAction[] {
 }
 
 export const actionLabels: Record<TaskAction, string> = {
-    "Start": "Rozpocznij",
-    "Complete": "Ukoncz",
-    "Reopen": "Otworz"
+    "Start": "Start",
+    "Complete": "Complete",
+    "Reopen": "Reopen"
 };
 
 export function predictTaskAfter(task: TaskResponse, action: TaskAction): TaskResponse {

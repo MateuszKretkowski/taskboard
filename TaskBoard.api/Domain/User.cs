@@ -24,7 +24,7 @@ public class User
     {
         if (string.IsNullOrWhiteSpace(value))
         {
-            throw new DomainValidationException("PasswordHash nie moze byc pusty.");
+            throw new DomainValidationException("PasswordHash cannot be empty.");
         }
         return value;
     }

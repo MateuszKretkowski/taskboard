@@ -3,9 +3,9 @@ import { Panel } from "../components/Panel";
 
 export function NotFoundPage() {
     return (
-        <Panel title="Nie ma takiej strony">
+        <Panel title="Page not found">
             <p>
-                <Link to="/projects">Wroc do Projektow</Link>
+                <Link to="/projects">Back to projects</Link>
             </p>
         </Panel>
     )

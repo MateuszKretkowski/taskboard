@@ -14,7 +14,7 @@ export function LoginPage() {
     }
 
  return (
-    <Panel title="Witaj w TaskBoard">
+    <Panel title="Welcome to TaskBoard">
       <LoginForm
         onLoggedIn={user => {
           signedIn(user);

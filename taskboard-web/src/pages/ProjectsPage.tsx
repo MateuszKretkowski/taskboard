@@ -18,16 +18,16 @@ export function ProjectsPage() {
 
     return (
     <>
-      <Panel title="Projekty">
+      <Panel title="Projects">
         <TextForm
-          label="Nowy projekt"
-          placeHolder="np. Dom"
+          label="New project"
+          placeHolder="e.g. Home"
           maxLength={100}
-          submitLabel="Utwórz"
+          submitLabel="Create"
           serverField="Name"
           onSubmit={handleCreate}
         />
-        {projects.isPending && <p className="text-gray-500">Ładowanie projektów…</p>}
+        {projects.isPending && <p className="text-neutral-500">Loading projects…</p>}
         {projects.isError && <ErrorMessage message={readMessage(projects.error)} />}
         {projects.isSuccess && <ProjectList projects={projects.data} />}
       </Panel>

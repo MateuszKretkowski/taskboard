@@ -7,7 +7,7 @@ type PanelProps = {
 
 export function Panel({ title, children }: PanelProps) {
     return (
-        <div className="mb-4 rounded-xl border border-gray-200 bg-white px-5 py-4">
+        <div className="mb-6 grid gap-5 rounded-xl border border-neutral-200 bg-white p-8 shadow-sm">
             <h2>{title}</h2>
             {children}
         </div>

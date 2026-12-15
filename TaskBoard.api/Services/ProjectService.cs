@@ -24,7 +24,7 @@ public class ProjectService
         var project = new Project(ownerId, name, _clock.UtcNow);
         await _projects.AddAsync(project);
         await _projects.SaveChangesAsync();
-        _logger.LogInformation("Utworzono projekt {ProjektId}", project.Id);
+        _logger.LogInformation("Created project {ProjectId}", project.Id);
         return project;
     }
 
@@ -76,7 +76,7 @@ public class ProjectService
         }
         await _projects.RemoveAsync(project);
         await _projects.SaveChangesAsync();
-        _logger.LogInformation("Usunieto projekt {ProjectId}", id);
+        _logger.LogInformation("Deleted project {ProjectId}", id);
         return true;
     }
 

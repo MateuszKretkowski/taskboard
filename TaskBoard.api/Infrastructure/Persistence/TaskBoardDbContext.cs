@@ -89,7 +89,7 @@ public class TaskBoardDbContext : DbContext
         }
         catch (DbUpdateConcurrencyException ex)
         {
-            throw new ConcurrencyConflictException("Dane zostaly w miedzyczasie zmienione przez kogos innego. Sproboj ponownie.", ex);
+            throw new ConcurrencyConflictException("The data was changed by someone else in the meantime. Please try again.", ex);
         }
     }
 }

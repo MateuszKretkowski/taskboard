@@ -5,13 +5,13 @@ export type StatusBadgeProps = {
 }
 
 const statusLabels : Record<TaskStatus, string> = {
-    "Todo": "Do zrobienia",
-    "InProgress": "W Toku",
-    "Done": "Zrobione"
+    "Todo": "To do",
+    "InProgress": "In progress",
+    "Done": "Done"
 };
 
 const statusColors: Record<TaskStatus, string> = {
-  Todo: 'bg-gray-500',
+  Todo: 'bg-neutral-500',
   InProgress: 'bg-orange-600',
   Done: 'bg-green-700',
 };

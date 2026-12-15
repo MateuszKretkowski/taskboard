@@ -35,7 +35,7 @@ public class AuthController : ControllerBase
     {
         if (!Email.TryParse(request.email, out var email))
         {
-            return Problem(statusCode: StatusCodes.Status400BadRequest, title: "Niepoprawny email");
+            return Problem(statusCode: StatusCodes.Status400BadRequest, title: "Invalid email");
         }
         var user = await _service.RegisterAsync(email!.Value, request.password);
         await SignInUserAsync(user);
@@ -48,12 +48,12 @@ public class AuthController : ControllerBase
     {
         if (!Email.TryParse(request.email, out var email))
         {
-            return Problem(statusCode: StatusCodes.Status400BadRequest, title: "Niepoprawny email");
+            return Problem(statusCode: StatusCodes.Status400BadRequest, title: "Invalid email");
         }
         var user = await _service.ValidateCredentialsAsync(email!.Value, request.password);
         if (user is null)
         {
-            return Problem(statusCode: StatusCodes.Status401Unauthorized, title: "Nieprawidlowy email lub haslo");
+            return Problem(statusCode: StatusCodes.Status401Unauthorized, title: "Invalid email or password");
         }
         await SignInUserAsync(user);
         return Ok(CurrentUserResponse.From(user));

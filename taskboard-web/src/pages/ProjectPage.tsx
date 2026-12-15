@@ -19,11 +19,11 @@ export function ProjectPage() {
 
   return (
     <>
-      <p>
-        <Link to="/projects">‹ Wszystkie projekty</Link>
+      <p className="mb-4">
+        <Link to="/projects" className="text-neutral-600">‹ All projects</Link>
       </p>
       {project.isPending && (
-        <p className="text-gray-500">Ładowanie projektu…</p>
+        <p className="text-neutral-500">Loading project…</p>
       )}
       {project.isError && <ErrorMessage message={readMessage(project.error)} />}
       {project.isSuccess && (

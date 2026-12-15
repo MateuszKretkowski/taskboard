@@ -12,7 +12,7 @@ type TaskCardProps = {
 
 export function TaskCard({ task, busy, onAction }: TaskCardProps) {
     return (
-        <li className="rounded-lg border border-gray-200 bg-white px-3 py-2">
+        <li className="grid gap-2 rounded-lg border border-neutral-200 bg-white px-5 py-4">
             <div className="flex items-center justify-between gap-3">
                 <span className="font-semibold">
                     {task.title}
@@ -21,8 +21,8 @@ export function TaskCard({ task, busy, onAction }: TaskCardProps) {
             </div>
             <div className="flex items-center justify-between gap-3">
                 <small>
-                    Utworzone: {formatDateTime(task.createdAt)}
-                    {task.completedAt !== null && <> Ukonczone: {formatDateTime(task.completedAt)}</>}
+                    Created: {formatDateTime(task.createdAt)}
+                    {task.completedAt !== null && <> · Completed: {formatDateTime(task.completedAt)}</>}
                 </small>
                 <TaskActions status={task.status} disabled={busy} onAction={(action) => (onAction(task.id, action))} />
             </div>

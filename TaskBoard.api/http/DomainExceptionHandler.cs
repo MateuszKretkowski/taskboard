@@ -24,7 +24,7 @@ public class DomainExceptionHandler : IExceptionHandler
 
         int status = domainException is DomainConflictException ? StatusCodes.Status409Conflict : StatusCodes.Status400BadRequest;
 
-        _logger.LogInformation("Odrzucono zadanie {method} {path}: {reason} ", httpContext.Request.Method, httpContext.Request.Path, domainException.Message);
+        _logger.LogInformation("Rejected request {method} {path}: {reason}", httpContext.Request.Method, httpContext.Request.Path, domainException.Message);
 
         httpContext.Response.StatusCode = status;
         return await _problemDetails.TryWriteAsync(new ProblemDetailsContext
@@ -34,7 +34,7 @@ public class DomainExceptionHandler : IExceptionHandler
             ProblemDetails = new ProblemDetails
             {
                 Status = status,
-                Title = status == StatusCodes.Status409Conflict ? "Operacja niedozwolona w obecnym stanie." : "Niepoprawne dane",
+                Title = status == StatusCodes.Status409Conflict ? "Operation not allowed in the current state." : "Invalid data",
                 Detail = domainException.Message
             }
         });

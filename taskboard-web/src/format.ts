@@ -1,3 +1,3 @@
 export function formatDateTime(iso: string): string {
-    return new Date(iso).toLocaleString("pl-PL", { dateStyle: "short", timeStyle: "short" });
+    return new Date(iso).toLocaleString("en-GB", { dateStyle: "short", timeStyle: "short" });
 }

@@ -8,7 +8,7 @@ import { AppLayout } from "./components/AppLayout";
 
 export function App() {
   return (
-    <div className="mx-auto max-w-3xl px-4 pt-6 pb-12">
+    <div className="mx-auto max-w-3xl px-6 pt-10 pb-16">
       <Routes>
         <Route element={<AppLayout />}>
           <Route path="/login" element={<LoginPage />} />

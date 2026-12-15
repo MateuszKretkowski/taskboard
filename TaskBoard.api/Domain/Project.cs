@@ -29,15 +29,15 @@ public class Project
     {
         if (GetUser(newMemberId) is not null)
         {
-            throw new DomainConflictException($"{newMemberId} nie moze byc czlonkiem projektu {Id} drugi raz.");
+            throw new DomainConflictException($"{newMemberId} is already a member of project {Id}.");
         }
         if (GetUser(userId) is null)
         {
-            throw new InvalidOperationException($"{userId} nie jest czlonkem projektu {Id}.");
+            throw new InvalidOperationException($"{userId} is not a member of project {Id}.");
         }
         if (!GetUser(userId)!.IsOwner)
         {
-            throw new DomainConflictException($"{userId} nie jest ownerem projektu {Id}");
+            throw new DomainConflictException($"{userId} is not the owner of project {Id}.");
         }
         Members.Add(new ProjectMember(Id, newMemberId, false));
     }
@@ -46,19 +46,19 @@ public class Project
     {
         if (GetUser(newMemberId) is null)
         {
-            throw new DomainConflictException($"{newMemberId} nie musi byc czlonkiem projektu {Id} drugi raz.");
+            throw new DomainConflictException($"{newMemberId} is already a member of project {Id}.");
         }
         if (GetUser(userId) is null)
         {
-            throw new InvalidOperationException($"{userId} nie jest czlonkem projektu {Id}.");
+            throw new InvalidOperationException($"{userId} is not a member of project {Id}.");
         }
         if (!GetUser(userId)!.IsOwner)
         {
-            throw new DomainConflictException($"{userId} nie jest ownerem projektu {Id}");
+            throw new DomainConflictException($"{userId} is not the owner of project {Id}.");
         }
         if (GetUser(newMemberId)!.IsOwner)
         {
-            throw new DomainConflictException($"{userId} nie moze usunac sie z projektu {Id} bedac wlascicielem.");
+            throw new DomainConflictException($"{userId} cannot leave project {Id} as its owner.");
         }
         Members.Remove(GetUser(newMemberId)!);
     }
@@ -77,7 +77,7 @@ public class Project
 
     public void Rename(string newTitle)
     {
-        EnsureNotArchived("Nie mozna zmienic tytulu zarchiwizowanemu projektowi.");
+        EnsureNotArchived("Cannot rename an archived project.");
         this.Name = NormalizeTitle(newTitle);
     }
 
@@ -85,11 +85,11 @@ public class Project
     {
         if (this.IsArchived)
         {
-            throw new DomainConflictException("Nie mozna zarchiwizowac zarchiwizowanego projektu");
+            throw new DomainConflictException("The project is already archived.");
         }
         if (!IsOwnedBy(userId))
         {
-            throw new DomainConflictException("Nie mozna zarchiwizowac projektu nie bedac wlascicielem");
+            throw new DomainConflictException("Only the owner can archive or restore the project.");
         }
         this.IsArchived = true;
     }
@@ -98,18 +98,18 @@ public class Project
     {
         if (!this.IsArchived)
         {
-            throw new DomainConflictException("Nie mozna zodzarchiwizowac zodzarchiwizowanego projektu");
+            throw new DomainConflictException("The project is not archived.");
         }
         if (!IsOwnedBy(userId))
         {
-            throw new DomainConflictException("Nie mozna zarchiwizowac projektu nie bedac wlascicielem");
+            throw new DomainConflictException("Only the owner can archive or restore the project.");
         }
         this.IsArchived = false;
     }
 
     public TaskItem CreateTask(string title, DateTime createdAt)
     {
-        EnsureNotArchived("Nie mozna dodac zadania do zarchiwizowanego projektu.");
+        EnsureNotArchived("Cannot add a task to an archived project.");
         TaskItem task = new TaskItem(title, Id, createdAt);
         return task;
     }
@@ -126,12 +126,12 @@ public class Project
     {
         if (string.IsNullOrWhiteSpace(title))
         {
-            throw new DomainValidationException("Tytul projektu nie moze byc pusty.");
+            throw new DomainValidationException("Project name cannot be empty.");
         }
         var trimmed = title.Trim();
         if (trimmed.Length > MaxNameLength)
         {
-            throw new DomainValidationException($"Tytul projektu nie moze byc wiekszy niz: {MaxNameLength}");
+            throw new DomainValidationException($"Project name cannot be longer than {MaxNameLength} characters.");
         }
         return trimmed;
     }

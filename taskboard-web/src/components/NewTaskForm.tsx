@@ -10,7 +10,7 @@ export function NewTaskForm({ onCreate }: NewTaskFormProps) {
 
     const trimmed = title.trim();
     const error =
-    trimmed.length > maxTitleLength ? `Tytuł może mieć najwyżej ${maxTitleLength} znaków.` : null;
+    trimmed.length > maxTitleLength ? `Title can be at most ${maxTitleLength} characters.` : null;
     const canSubmit = trimmed.length > 0 && error === null;
 
     function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
@@ -26,11 +26,11 @@ export function NewTaskForm({ onCreate }: NewTaskFormProps) {
     <form onSubmit={handleSubmit}>
       <div className="flex flex-wrap items-end gap-2.5">
         <label className="flex-1">
-          Nowe zadanie
-          <input value={title} onChange={event => setTitle(event.target.value)} placeholder="np. Kupić mleko" />
+          New task
+          <input value={title} onChange={event => setTitle(event.target.value)} placeholder="e.g. Buy milk" />
         </label>
-        <button type="submit" className="border-blue-700 bg-blue-700 text-white" disabled={!canSubmit}>
-          Dodaj
+        <button type="submit" className="border-neutral-800 bg-neutral-800 text-white enabled:hover:border-neutral-700 enabled:hover:bg-neutral-700" disabled={!canSubmit}>
+          Add
         </button>
       </div>
       {error !== null && <span className="text-sm text-red-700">{error}</span>}

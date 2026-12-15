@@ -29,21 +29,21 @@ export function ProjectTasksPanel({ projectId, title }: ProjectTasksPanelProps) 
   }
 
   return (
-    <section className="mb-4 rounded-xl border border-gray-200 bg-white px-5 py-4">
+    <section className="mb-6 grid gap-5 rounded-xl border border-neutral-200 bg-white p-8 shadow-sm">
       <h2>{title}</h2>
       <TextForm
-        label="Nowe zadanie"
-        placeHolder="np. Kupić mleko"
+        label="New task"
+        placeHolder="e.g. Buy milk"
         maxLength={200}
-        submitLabel="Dodaj"
+        submitLabel="Add"
         serverField="Title"
         onSubmit={handleCreate}
       />
       <StatusFilter value={filter} onChange={setFilter} />
       <ErrorMessage message={taskAction.isError ? readMessage(taskAction.error) : null} />
-      {tasks.isPlaceholderData && <p className="text-gray-500">Odświeżam…</p>}
+      {tasks.isPlaceholderData && <p className="text-neutral-500">Refreshing…</p>}
 
-      {tasks.isPending && <p className="text-gray-500">Ładowanie zadań…</p>}
+      {tasks.isPending && <p className="text-neutral-500">Loading tasks…</p>}
       {tasks.isError && <ErrorMessage message={readMessage(tasks.error)} />}
       {tasks.isSuccess && (
         <>
@@ -51,7 +51,7 @@ export function ProjectTasksPanel({ projectId, title }: ProjectTasksPanelProps) 
             tasks={tasks.data.items}
             busyTaskId={busyTaskId}
             onAction={(taskId, action) => taskAction.mutate({ taskId, action })}
-            emptyText="Brak zadań."
+            emptyText="No tasks yet."
           />
           <Pager page={tasks.data.page} totalPages={tasks.data.totalPages} onChange={setPage} />
         </>

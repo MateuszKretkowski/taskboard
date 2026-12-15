@@ -5,7 +5,7 @@ export class ApiError extends Error {
     readonly problem: ProblemDetails;
 
     constructor(status: number, problem: ProblemDetails) {
-        super(problem.detail ?? problem.title ?? `Blad HTTP {status}`);
+        super(problem.detail ?? problem.title ?? `HTTP error ${status}`);
         this.name = 'ApiError';
         this.status = status;
         this.problem = problem;
@@ -70,5 +70,5 @@ export function readMessage(error: unknown): string {
     if (error instanceof Error) {
         return error.message;
     }
-    return 'Nieznany blad';
+    return 'Unknown error';
 }

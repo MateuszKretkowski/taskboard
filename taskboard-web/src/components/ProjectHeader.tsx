@@ -9,10 +9,10 @@ export function ProjectHeader({ projectSummaryResponse }: ProjectHeaderProps) {
     return (
         <div>
             <div>
-                <p>{projectSummaryResponse.name} {projectSummaryResponse.isArchived && <span>Archiwum</span>}</p>
+                <p>{projectSummaryResponse.name} {projectSummaryResponse.isArchived && <span>Archived</span>}</p>
             </div>
             <div>
-                <p>{total === 0 ? 'Brak zadań' : `${projectSummaryResponse.openTaskCount} zadan otwartych, ${projectSummaryResponse.doneTaskCount} zadan zamknietych`}</p>
+                <p>{total === 0 ? 'No tasks' : `${projectSummaryResponse.openTaskCount} open, ${projectSummaryResponse.doneTaskCount} done`}</p>
             </div>
         </div>
     );

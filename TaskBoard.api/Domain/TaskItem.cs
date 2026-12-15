@@ -29,7 +29,7 @@ public class TaskItem
     {
         if (Status != TaskItemStatus.Todo)
         {
-            throw new DomainConflictException($"Nie mozna rozpoczac zadania w stanie: {Status}.");
+            throw new DomainConflictException($"Cannot start a task in state {Status}.");
         }
         this.Status = TaskItemStatus.InProgress;
     }
@@ -38,11 +38,11 @@ public class TaskItem
     {
         if (Status != TaskItemStatus.InProgress)
         {
-            throw new DomainConflictException($"Nie mozna zakonczyc zadania w stanie: {Status}");
+            throw new DomainConflictException($"Cannot complete a task in state {Status}.");
         }
         if (completedAt < CreatedAt)
         {
-            throw new ArgumentException("Nie mozna zakonczyc zadania przed jego utworzeniem");
+            throw new ArgumentException("Cannot complete a task before it was created.");
         }
         this.Status = TaskItemStatus.Done;
         this.CompletedAt = completedAt;
@@ -52,7 +52,7 @@ public class TaskItem
     {
         if (Status != TaskItemStatus.Done)
         {
-            throw new DomainConflictException($"Nie mozna ponownie otworzyc taska w stanie: {Status}");
+            throw new DomainConflictException($"Cannot reopen a task in state {Status}.");
         }
         this.Status = TaskItemStatus.InProgress;
         this.CompletedAt = null;
@@ -62,12 +62,12 @@ public class TaskItem
     {
         if (string.IsNullOrWhiteSpace(title))
         {
-            throw new DomainValidationException("Tytul tasku nie moze byc pusty.");
+            throw new DomainValidationException("Task title cannot be empty.");
         }
         string trimmed = title.Trim();
         if (trimmed.Length > MaxTitleLength)
         {
-            throw new DomainValidationException($"Tytul tasku jest za dlugi. Max znakow: {MaxTitleLength}");
+            throw new DomainValidationException($"Task title is too long (max {MaxTitleLength} characters).");
         }
         return trimmed;
     }

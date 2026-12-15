@@ -28,7 +28,7 @@ public class RequestTimingMiddleware
         finally
         {
             string outcome = context.RequestAborted.IsCancellationRequested
-            ? "przerwane przez klienta" : context.Response.StatusCode.ToString();
+            ? "aborted by client" : context.Response.StatusCode.ToString();
             Console.WriteLine($"{context.Request.Method}, {context.Request.Path} -> {outcome}, ({stopwatch.ElapsedMilliseconds}ms)");
         }
     }

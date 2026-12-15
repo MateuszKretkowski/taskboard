@@ -7,7 +7,7 @@ export function RequireAuth() {
     
     if (session.kind === 'checking') {
         return (
-            <p className="text-gray-500">Sprawdzam sesje...</p>
+            <p className="text-neutral-500">Checking session…</p>
         )
     }
 

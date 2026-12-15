@@ -9,12 +9,12 @@ type TaskListProps = {
     emptyText?: string;
 };
 
-export function TaskList({ tasks, onAction, busyTaskId = null, emptyText = "Brak zadan"}: TaskListProps) {
+export function TaskList({ tasks, onAction, busyTaskId = null, emptyText = "No tasks"}: TaskListProps) {
     if (tasks.length == 0) {
-        return (<p className="text-gray-500">{(tasks.length == 0 && emptyText !== null) && emptyText}</p>);
+        return (<p className="text-neutral-500">{(tasks.length == 0 && emptyText !== null) && emptyText}</p>);
     }
     return (
-        <ul className="grid gap-2">
+        <ul className="grid gap-3">
             {tasks.map(t => <TaskCard key={t.id} busy={busyTaskId===t.id} onAction={onAction} task={t} />)}
         </ul>
     );

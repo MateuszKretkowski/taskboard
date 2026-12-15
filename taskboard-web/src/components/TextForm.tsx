@@ -16,7 +16,7 @@ export function TextForm({ label, placeHolder, maxLength, submitLabel, serverFie
     const [serverError, setServerError] = useState<string | null>(null);
 
     const trimmed = value.trim();
-    const localError = trimmed.length > maxLength ? `Najwyzej ${maxLength} znakow` : null;
+    const localError = trimmed.length > maxLength ? `At most ${maxLength} characters` : null;
     const canSubmit = trimmed.length > 0 && localError == null && !submitting;
 
     async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
@@ -47,8 +47,8 @@ export function TextForm({ label, placeHolder, maxLength, submitLabel, serverFie
           {label}
           <input value={value} onChange={event => setValue(event.target.value)} placeholder={placeHolder} />
         </label>
-        <button type="submit" className="border-blue-700 bg-blue-700 text-white" disabled={!canSubmit}>
-          {submitting ? 'Zapisuję…' : submitLabel}
+        <button type="submit" className="border-neutral-800 bg-neutral-800 text-white enabled:hover:border-neutral-700 enabled:hover:bg-neutral-700" disabled={!canSubmit}>
+          {submitting ? 'Saving…' : submitLabel}
         </button>
       </div>
       {shownError !== null && <span className="text-sm text-red-700">{shownError}</span>}
