@@ -10,4 +10,8 @@ export default defineConfig({
       '/api': 'http://localhost:5080',
     },
   },
+  build: {
+    outDir: '../TaskBoard.api/wwwroot',
+    emptyOutDir: true,
+  },
 });
